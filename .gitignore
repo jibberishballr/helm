@@ -1,0 +1,8 @@
+node_modules/
+.opencode/
+*.log
+.DS_Store
+
+data/*.db
+secrets/helm.env
+data/*.db-*

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Helm — Monday brief</title>
+  <meta name="description" content="Helm prototype: an executive brief for a portfolio, in five minutes.">
+  <meta name="theme-color" content="#2749F5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Helm — Monday brief">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.2 9.8 22.5 12l-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2Z" fill="currentColor"/><circle cx="12" cy="12" r="2.1" fill="var(--paper)"/></svg>
+      <span class="wordmark">Helm</span>
+    </a>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab is-on" data-view="brief" type="button">Brief</button>
+      <button class="tab" data-view="feed" type="button">Feed</button>
+      <button class="tab" data-view="portfolio" type="button">Portfolio</button>
+      <button class="tab" data-view="decisions" type="button">Decisions</button>
+    </nav>
+    <div class="top-right">
+      <button class="top-action icon" id="searchBtn" type="button" aria-label="Search initiatives and people (press /)" title="Search initiatives and people (/)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><kbd>/</kbd></button>
+      <button class="top-action icon bell-btn" id="bellBtn" type="button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bell-count" id="bellCount" hidden></span></button>
+      <button class="avatar avatar-btn" id="avatarBtn" type="button" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false" aria-controls="accountMenu" title="Account">ED</button>
+      <div class="account-menu" id="accountMenu" role="menu" aria-label="Account menu" hidden></div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search Helm">
+      <div class="search-row">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Search initiatives, people, codes, owners, portfolios, results…" aria-label="Search Helm">
+        <button type="button" class="search-close" id="searchClose" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-filters" id="searchFilters" role="group" aria-label="Search filters"></div>
+      <div id="searchResults" class="search-results" role="listbox"></div>
+      <div class="search-foot"><span>↑ ↓ to move · Enter to open · Esc to close</span><span id="searchCount"></span></div>
+    </div>
+  </div>
+
+  <div class="shortcuts-overlay" id="shortcutsOverlay" hidden>
+    <div class="shortcuts-panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+      <div class="signin-head"><b>Keyboard shortcuts</b><button type="button" class="btn small ghost" id="shortcutsClose">Close</button></div>
+      <ul class="shortcut-list">
+        <li><span><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></span><em>Search initiatives and people</em></li>
+        <li><span><kbd>?</kbd></span><em>Show this shortcut list</em></li>
+        <li><span><kbd>g</kbd> then <kbd>f</kbd> <kbd>b</kbd> <kbd>p</kbd> <kbd>v</kbd> <kbd>d</kbd> <kbd>s</kbd> <kbd>y</kbd></span><em>Go to Feed, Brief, Portfolio, Value, Decisions, Sources, Directory</em></li>
+        <li><span><kbd>←</kbd> <kbd>→</kbd></span><em>Previous / next slide in the Brief</em></li>
+        <li><span><kbd>Esc</kbd></span><em>Close overlays, sheets and search</em></li>
+        <li><span><kbd>Enter</kbd></span><em>Open the highlighted search result</em></li>
+      </ul>
+      <div class="tour-launch"><button type="button" class="btn small primary" id="shortcutsTour">Take the 60-second tour</button></div>
+    </div>
+  </div>
+
+  <div class="bell-overlay" id="bellOverlay" hidden>
+    <div class="bell-panel" role="dialog" aria-modal="true" aria-label="Notifications">
+      <div class="signin-head"><b>Notifications</b><button type="button" class="btn small ghost" id="bellClose">Close</button></div>
+      <div id="bellBody"></div>
+    </div>
+  </div>
+
+  <div class="signin-overlay" id="signinOverlay" hidden>
+    <div class="signin-card" role="dialog" aria-modal="true" aria-label="Account and sign in">
+      <div class="signin-head"><b>Account</b><button type="button" class="btn small ghost" id="signinClose">Close</button></div>
+      <div id="signinBody"></div>
+    </div>
+  </div>
+
+  <div class="wiz-overlay" id="wizard" hidden><div class="wiz-card" id="wizardCard" role="dialog" aria-modal="true" aria-label="Setup guide"></div></div>
+
+  <div class="wiz-overlay" id="digestOverlay" hidden><div class="wiz-card digest-card" id="digestCard" role="dialog" aria-modal="true" aria-label="Monday digest preview"></div></div>
+
+  <div class="wiz-overlay sheet-overlay" id="sheetOverlay" hidden><div class="sheet-card" id="sheetCard" role="dialog" aria-modal="true"></div></div>
+
+  <div class="share-overlay" id="shareOverlay" hidden>
+    <div class="share-card" role="dialog" aria-modal="true" aria-label="Share">
+      <div class="share-head"><b id="shareTitle">Share</b><button type="button" class="btn small ghost" id="shareClose">Close</button></div>
+      <p class="share-seen" id="shareSeen"></p>
+      <div class="share-modes" role="tablist" aria-label="Share format">
+        <button type="button" class="share-mode is-on" id="shareModePdf" data-share-format="pdf" role="tab" aria-selected="true">PDF summary</button>
+        <button type="button" class="share-mode" id="shareModeText" data-share-format="text" role="tab" aria-selected="false">Text only</button>
+      </div>
+      <div class="share-pane" id="sharePdfPane">
+        <p class="plan-hint" id="sharePdfNote">A PDF of the brief summary. No link needed to read it.</p>
+        <div class="share-actions">
+          <button type="button" class="btn small primary" id="sharePdfDownload" data-share="pdf">Download brief PDF</button>
+          <button type="button" class="btn small ghost" id="sharePdfNative" data-share="pdf-share" hidden>Share PDF…</button>
+        </div>
+      </div>
+      <div class="share-pane" id="shareTextPane" hidden>
+        <p class="plan-hint share-text-note">Lightweight text only — highlights and a link back to Helm. No slides or charts (use PDF summary for the visual deck).</p>
+        <div class="share-url"><label for="shareUrl">Link</label><input id="shareUrl" readonly aria-label="Share link"><button type="button" class="btn small primary" data-share="copy-link">Copy link</button></div>
+        <ul class="share-hl" id="shareHighlights"></ul>
+        <p class="share-preview" id="sharePreview"></p>
+        <div class="share-actions">
+          <button type="button" class="btn small primary" data-share="copy-text">Copy message</button>
+          <a class="btn small" id="shareEmail" href="#">Email</a>
+          <button type="button" class="btn small ghost" data-share="slack">Slack (demo)</button>
+          <button type="button" class="btn small ghost" data-share="teams">Teams (demo)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="foot" id="foot"></footer>
+
+  <script type="module" src="app.js"></script>
+  <div class="tour-overlay" id="tourOverlay" hidden>
+    <div class="tour-card" role="dialog" aria-modal="true" aria-label="Helm tour">
+      <div class="tour-top"><span class="tour-step" id="tourStep"></span><button type="button" class="btn small ghost" id="tourSkip">Skip</button></div>
+      <div class="tour-body" id="tourBody"></div>
+      <div class="tour-foot"><button type="button" class="btn small ghost" id="tourBack">Back</button><div class="tour-dots" id="tourDots"></div><button type="button" class="btn small primary" id="tourNext">Next</button></div>
+    </div>
+  </div>
+  <div class="gate-overlay" id="gateOverlay" hidden>
+    <form class="gate-card" id="gateForm" autocomplete="off">
+      <div class="gate-brand">Helm</div>
+      <h1>Private preview</h1>
+      <p>This Helm demo is protected for invited testers. Enter the passcode to continue.</p>
+      <label class="sr" for="gateCode">Passcode</label>
+      <input id="gateCode" type="password" autocomplete="off" placeholder="Demo passcode" required>
+      <button type="submit" class="btn primary">Enter Helm</button>
+      <p class="gate-err" id="gateErr" role="alert" hidden>That passcode is not right — try again.</p>
+      <p class="gate-note">Synthetic demo data only · prototype preview</p>
+    </form>
+  </div>
+  <div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

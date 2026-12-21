@@ -1,0 +1,16 @@
+{
+  "name": "helm-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Helm — executive project-management suite sign-off prototype (working name)",
+  "scripts": {
+    "start": "node server.mjs",
+    "seed": "node scripts/seed.mjs",
+    "test": "node --test tests/",
+    "e2e": "node scripts/e2e-smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

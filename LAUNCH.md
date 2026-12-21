@@ -3,7 +3,7 @@
 **Prototype vs production in one line:** the prototype is feature-complete with synthetic data and passwordless testing sign-in; production needs company SSO, a real mail transport and HTTPS — configured once by IT, not in the UI.
 
 ## Done for launch (prototype)
-- Brief, Feed, Portfolio, Decisions, search filters, notifications, Saved views, shortcuts, print/PDF visual deck, snapshots, CSV import/export, roles (Creator/Admin/Sub Admin/PMO/Exec/Manager/Contributor/Viewer), change history/versions, profile photos, update round, mobile/PWA shell, tests (70 unit/API + 23 E2E).
+- Brief, Feed, Portfolio, Decisions, search filters, notifications, Saved views, shortcuts, print/PDF visual deck, snapshots, CSV import/export, roles (Creator/Admin/Sub Admin/PMO/Exec/Manager/Contributor/Viewer), change history/versions, profile photos, update round, mobile/PWA shell, tests (76 unit/API + 29 E2E).
 - Account dropdown avatar menu; Settings inside avatar; testing sign-in moved to Settings → Testing sign-in (beta) and disappears when demo sign-in is off.
 
 ## Hosted preview privacy
@@ -24,6 +24,8 @@
 3. Measure: weekly brief opens, initiatives updated in the last 7 days, decisions closed, time to unblock.
 4. Collect feedback on labels (e.g. "Benefits & value" naming) before rollout.
 
-## Next deliverables I can prepare
-- 10-minute exec demo script (what to show, in what order).
-- Pilot invite + feedback note; post-pilot review template.
+## Next deliverables
+
+- 10-minute exec demo script: see `DEMO_SCRIPT.md`.
+- Pilot invite, feedback note and post-pilot review template: see `PILOT_PLAN.md`.
+- Owner quick links and beta steps: see `ONE-PAGER.md` and `TESTING.md`.
